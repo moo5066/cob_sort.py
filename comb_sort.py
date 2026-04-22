@@ -1,27 +1,25 @@
 def comb_sort(arr):
-    n = len(arr)
-    gap = n
+    gap = len(arr)
     shrink = 1.3
-    swapped = True
+    sorted = False
 
-    while gap > 1 or swapped:
-        # Update gap
+    while not sorted:
         gap = int(gap / shrink)
-        if gap < 1:
-            gap = 1
 
-        swapped = False
-        # Compare elements 'gap' apart
-        for i in range(n - gap):
+        if gap <= 1:
+            gap = 1
+            sorted = True
+
+        i = 0
+        while i + gap < len(arr):
             if arr[i] > arr[i + gap]:
                 arr[i], arr[i + gap] = arr[i + gap], arr[i]
-                swapped = True
+                sorted = False
+            i += 1
 
     return arr
 
-# Example usage
-data = [8, 4, 1, 56, 3, -44, 23, -6, 28, 0]
-print("Before sorting:", data)
 
-sorted_data = comb_sort(data.copy())  # use copy to keep original unchanged
-print("After comb sort:", sorted_data)
+# Example
+data = [8, 4, 1, 56, 3]
+print(comb_sort(data))
